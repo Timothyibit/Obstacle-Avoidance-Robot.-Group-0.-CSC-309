@@ -1,0 +1,64 @@
+/* DASHBOARD LAYOUT */
+.dashboard-layout {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.arena-wrapper {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-aside {
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* FLOATING ANIMATION */
+@keyframes floatDown {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.1; }
+  90% { opacity: 0.1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+.float-anim { animation: floatDown 12s linear infinite; }
+
+/* SCROLLBAR */
+div::-webkit-scrollbar { width: 5px; }
+div::-webkit-scrollbar-track { background: transparent; }
+div::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+div::-webkit-scrollbar-thumb:hover { background: #4cd137; }
+
+/* RESPONSIVE BREAKPOINTS - CHECKED LINE BY LINE */
+@media (max-width: 950px) {
+  .dashboard-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+  .sidebar-aside {
+    width: 90vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .arena-wrapper {
+    /* Scale the 500px arena down to fit phone widths */
+    transform: scale(0.7); 
+    transform-origin: top center;
+    /* Negative margin pulls the sidebar up to close the gap created by scaling */
+    margin-bottom: -150px; 
+  }
+  .main-title { font-size: 1.4rem; }
+}
+
+@media (max-width: 400px) {
+  .arena-wrapper {
+    transform: scale(0.55);
+    margin-bottom: -220px;
+  }
+}
